@@ -24,6 +24,30 @@
           "value": "这三个精确最小值说明，恰在五个基图顶点平衡跨接弧贡献时，公共圈长如何影响所需的圈分量数。"
         }
       },
+      "review": {
+        "boundary_cases": "The length bounds include both endpoints. An empty cycle union and a base of order below five cannot meet the exact site count. Edgeless bases with enough vertices are admissible.",
+        "correspondence": {
+          "conclusion": "At L equal to 3, 4 and 5, respectively, 7, 5 and 4 belong to the corresponding feasible set and are lower bounds for every member of that set.",
+          "correspondence": "Finite asymmetric digraphs model the orientations, the finite product indexes the cycles and the sum type preserves disjointness. Signed cross adjacency and Sum.elim realize the weighted sum with the original labels. IsLeast expresses the two extremal obligations.",
+          "definitions": "Definitions 1.1 and 1.2 specify signed weights and consecutive DDM labelings. Definitions 1.4 and 1.5 and equation (1) specify the weighted sum, the ornament labeling and the attachment sites.",
+          "hypotheses": "The base is a finite simple orientation with its specified consecutive DDM labeling. The disjoint directed cycles share a bijective labeling on the next consecutive interval. Their zero-shift join is oriented and DDM with five occupied base sites.",
+          "reviewer": "site-review-csp3gaSauQ9ieUyQA_U6OlK2RCcxSyV4OzO84Aot6kY",
+          "scope": "This is the three-length specialization of Question 1.9 under Definition 1.5. Question 1.10 instead fixes the cycle count and minimizes length. The arbitrary attachment scheme of Definition 4.1 is outside this specialization.",
+          "source_statement": "Question 1.9 in §1.2 on PDF page 4 minimizes the number of directed cycles for fixed common length and site count. The frozen statement specializes it to five sites and lengths 3, 4 and 5."
+        },
+        "dependencies": "The frozen target defines its own signed weighted sum and feasibility predicate using Mathlib digraphs, finite types and integer intervals. The prepared proof imports the fixed TrureTuring declaration.",
+        "domains": "The length and cycle count are natural numbers, the base has a finite vertex type, and labels and weights take integer values. The interval bijections enforce that labels are positive.",
+        "evidence": {
+          "audit_sha256": "60eec49cbb906c6b1e6b7511a7e4d95950f18591173942d858d58fcef54bcea4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "325db00ee47142be5895fe54aaadc741c7b334277a948a5c12233cc348139bd3"
+        },
+        "nonvacuity": "IsLeast requires an actual feasible attachment at each assigned count. The fixed upstream statement includes this membership, and the archive records witnesses on edgeless bases.",
+        "preparer": "site-publication-1b853e1e97f218b767ffef9f0b8f91d73f201ac0",
+        "reviewer": "site-review-csp3gaSauQ9ieUyQA_U6OlK2RCcxSyV4OzO84Aot6kY",
+        "source_sha256": "8e2bf39e7813a9182f341417a0140f9ba1ebcd13c691967590decd846e4da236",
+        "target_digest": "dc30b93f315ee239db3951549e9b966c1fa831a13279d05934bd39646ee169ad"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "1b853e1e97f218b767ffef9f0b8f91d73f201ac0",
         "sha256": "8e2bf39e7813a9182f341417a0140f9ba1ebcd13c691967590decd846e4da236"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dc30b93f315ee239db3951549e9b966c1fa831a13279d05934bd39646ee169ad"
     }
   }
