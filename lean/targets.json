@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152253-B3F2-DDMOGFiveAttachmentVerticesMinimumCycleCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix $s=5$ and let $L\\in\\{3,4,5\\}$. For this $L$, call a count $p$ feasible if some finite difference distance magic oriented base with a specified labeling admits an ornament consisting of $p$ disjoint consistently directed $L$-cycles, with exactly five distinct attachment vertices. Prove that the least feasible $p$ is $7$ at $L=3$, $5$ at $L=4$, and $4$ at $L=5$. For each length, prove attainment and the lower bound for every feasible attachment over all such bases and labelings.",
+          "title": "Minimum cycle counts for ornaments with five attachment vertices at lengths 3, 4 and 5",
+          "value": "These sharp counts quantify how common cycle length affects the number of components needed to balance the cross-arc contributions at five base vertices."
+        },
+        "zh": {
+          "statement": "固定 $s=5$，令 $L\\in\\{3,4,5\\}$。若存在一个有限差分距离幻定向基图及其指定标号，使 $p$ 个顶点互不相交且沿圈一致定向的 $L$ 圈构成恰有五个不同连接点的饰图，则称圈数 $p$ 在该圈长下可行。证明 $L=3,4,5$ 时的最少可行圈数依次为 $7,5,4$。对每个圈长，证明最小值可达，并证明该下界对所有此类基图及标号上的可行连接都成立。",
+          "title": "五连接点饰图在圈长 3、4、5 时的最少圈数",
+          "value": "这三个精确最小值说明，恰在五个基图顶点平衡跨接弧贡献时，公共圈长如何影响所需的圈分量数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2, Question 1.9, PDF p. 4, with s = 5 and L ∈ {3, 4, 5}. Definitions 1.4–1.5 specify the unshifted weighted sum.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.9. Their Theorem 1.6 and Table 1 credit Aceska, Lort and Ripperger with a four-cycle construction at five attachments for 7 ≤ L ≤ n + 3. The TrureTuring contributors formalized attainment and the lower bound at all three stated lengths in fiveNode_minimum_cycle_counts.",
+        "revision": "1b853e1e97f218b767ffef9f0b8f91d73f201ac0",
+        "sha256": "8e2bf39e7813a9182f341417a0140f9ba1ebcd13c691967590decd846e4da236"
+      },
+      "state": "preparing",
+      "target_digest": "dc30b93f315ee239db3951549e9b966c1fa831a13279d05934bd39646ee169ad"
+    }
+  }
 }
