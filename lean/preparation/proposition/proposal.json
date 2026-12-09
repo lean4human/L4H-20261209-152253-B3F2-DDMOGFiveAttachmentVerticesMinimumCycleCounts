@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix $s=5$ and let $L\\in\\{3,4,5\\}$.",
+      "id": "length-range",
+      "lean_fragment": "∀ L : ℕ, 3 ≤ L → L ≤ 5 →\n    IsLeast (FiveNodeCycleCount.feasibleCounts L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an ornament consisting of $p$ disjoint consistently directed $L$-cycles",
+      "id": "directed-cycle-union",
+      "lean_fragment": "def FiveNodeCycleCount.cycles (p L : ℕ) [NeZero L] : Digraph (Fin p × Fin L) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The base is an orientation of a finite simple graph with $n$ vertices and a specified DDM labeling $g$ bijective onto $\\{1,\\ldots,n\\}$. Edgeless bases are allowed.",
+      "id": "finite-labeled-base",
+      "lean_fragment": "∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ) (h : Fin p × Fin L → ℤ),\n      Std.Asymm G.Adj ∧ FiveNodeCycleCount.IsDDMLabeling G g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex weight is the incoming-neighbor label sum minus the outgoing-neighbor label sum. A DDM labeling has a common vertex weight, which is necessarily zero.",
+      "id": "signed-weight-and-magic",
+      "lean_fragment": "(∑ u, if u ∈ {u | G.Adj u v} then g u else 0) -\n    (∑ u, if u ∈ {u | G.Adj v u} then g u else 0)\n\n/-- A consecutive bijective labeling with a common vertex weight. -/\ndef FiveNodeCycleCount.IsDDMLabeling {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) : Prop :=\n  Set.BijOn g Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ v : V, FiveNodeCycleCount.weight G g v = (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The disjoint union of the cycles is disjoint from the base and has a single bijective labeling $h$ onto $\\{n+1,\\ldots,n+pL\\}$.",
+      "id": "ornament-label-interval",
+      "lean_fragment": "Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a cycle vertex $x$, let $w(x)=h(\\operatorname{pred}(x))-h(\\operatorname{succ}(x))$. In the unshifted weighted sum each nonzero magnitude $a=|w(x)|$ must occur as a base label.",
+      "id": "weight-magnitude-support",
+      "lean_fragment": "(∀ x, FiveNodeCycleCount.weight H h x = 0 ∨\n    ∃ v, |FiveNodeCycleCount.weight H h x| = g v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $w(x)=a>0$, add the arc from $x$ to the base vertex labeled $a$. If $w(x)=-a<0$, add the arc from that base vertex to $x$. Retain both internal arc sets and the given labelings.",
+      "id": "signed-weighted-join",
+      "lean_fragment": "| .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => FiveNodeCycleCount.weight H h x = -g v\n    | .inr x, .inl v => FiveNodeCycleCount.weight H h x = g v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Retain both internal arc sets and the given labelings. The joined graph must be oriented and the combined labeling must be DDM.",
+      "id": "joined-orientation-and-ddm",
+      "lean_fragment": "Std.Asymm (FiveNodeCycleCount.weightedJoin G g H h).Adj ∧\n  FiveNodeCycleCount.IsDDMLabeling\n    (FiveNodeCycleCount.weightedJoin G g H h) (Sum.elim g h) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly five base vertices must be incident to cross arcs.",
+      "id": "exactly-five-base-vertices",
+      "lean_fragment": "(FiveNodeCycleCount.attachmentNodes G g H h).card = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the least feasible $p$ is $7$ at $L=3$, $5$ at $L=4$, and $4$ at $L=5$. For each length, prove attainment and the lower bound for every feasible attachment over all such bases and labelings.",
+      "id": "attained-minima",
+      "lean_fragment": "∀ L : ℕ, 3 ≤ L → L ≤ 5 →\n    IsLeast (FiveNodeCycleCount.feasibleCounts L) (if L = 3 then 7 else if L = 4 then 5 else 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b853e1e97f218b767ffef9f0b8f91d73f201ac0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen specialization asks for attainment and the universal lower bound at lengths 3, 4 and 5, with respective minimum counts 7, 5 and 4 over finite labeled DDM bases.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher pose Question 1.9 in arXiv:2611.10196v1. The TrureTuring contributors supply the fixed formal result for these three cases.",
+      "motivation": "Question 1.9 asks how the common cycle length and the number of attachment sites constrain the least number of cycles in an ornament. The three cases compare that number at five sites.",
+      "statement": "Fix $s=5$ and let $L\\in\\{3,4,5\\}$. For this $L$, call a count $p$ feasible if some finite difference distance magic oriented base with a specified labeling admits an ornament consisting of $p$ disjoint consistently directed $L$-cycles, with exactly five distinct attachment vertices. Prove that the least feasible $p$ is $7$ at $L=3$, $5$ at $L=4$, and $4$ at $L=5$. For each length, prove attainment and the lower bound for every feasible attachment over all such bases and labelings.",
+      "title": "Minimum cycle counts for ornaments with five attachment vertices at lengths 3, 4 and 5"
+    },
+    "zh": {
+      "contribution": "冻结命题要求在所有有限差分距离幻定向基图及其标号上，证明圈长 3、4、5 的最少圈数依次为 7、5、4，并分别证明可达性和全局下界。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 与 Zach Wilcher 在 arXiv:2611.10196v1 提出第 1.9 问。TrureTuring 贡献者给出了这三个特例的固定形式化结果。",
+      "motivation": "论文第 1.9 问研究公共圈长和连接点数如何约束最少圈数。固定五个连接点后，这三个特例比较不同圈长所需的圈数。",
+      "statement": "固定 $s=5$，令 $L\\in\\{3,4,5\\}$。若存在一个有限差分距离幻定向基图及其指定标号，使 $p$ 个顶点互不相交且沿圈一致定向的 $L$ 圈构成恰有五个不同连接点的饰图，则称圈数 $p$ 在该圈长下可行。证明 $L=3,4,5$ 时的最少可行圈数依次为 $7,5,4$。对每个圈长，证明最小值可达，并证明该下界对所有此类基图及标号上的可行连接都成立。",
+      "title": "五连接点饰图在圈长 3、4、5 时的最少圈数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152253-B3F2-DDMOGFiveAttachmentVerticesMinimumCycleCounts",
+  "review_scope": {
+    "boundary_cases": "The length bounds include both endpoints. An empty cycle union and a base of order below five cannot meet the exact site count. Edgeless bases with enough vertices are admissible.",
+    "correspondence": {
+      "conclusion": "At L equal to 3, 4 and 5, respectively, 7, 5 and 4 belong to the corresponding feasible set and are lower bounds for every member of that set.",
+      "correspondence": "Finite asymmetric digraphs model the orientations, the finite product indexes the cycles and the sum type preserves disjointness. Signed cross adjacency and Sum.elim realize the weighted sum with the original labels. IsLeast expresses the two extremal obligations.",
+      "definitions": "Definitions 1.1 and 1.2 specify signed weights and consecutive DDM labelings. Definitions 1.4 and 1.5 and equation (1) specify the weighted sum, the ornament labeling and the attachment sites.",
+      "hypotheses": "The base is a finite simple orientation with its specified consecutive DDM labeling. The disjoint directed cycles share a bijective labeling on the next consecutive interval. Their zero-shift join is oriented and DDM with five occupied base sites.",
+      "reviewer": "site-review-csp3gaSauQ9ieUyQA_U6OlK2RCcxSyV4OzO84Aot6kY",
+      "scope": "This is the three-length specialization of Question 1.9 under Definition 1.5. Question 1.10 instead fixes the cycle count and minimizes length. The arbitrary attachment scheme of Definition 4.1 is outside this specialization.",
+      "source_statement": "Question 1.9 in §1.2 on PDF page 4 minimizes the number of directed cycles for fixed common length and site count. The frozen statement specializes it to five sites and lengths 3, 4 and 5."
+    },
+    "dependencies": "The frozen target defines its own signed weighted sum and feasibility predicate using Mathlib digraphs, finite types and integer intervals. The prepared proof imports the fixed TrureTuring declaration.",
+    "domains": "The length and cycle count are natural numbers, the base has a finite vertex type, and labels and weights take integer values. The interval bijections enforce that labels are positive.",
+    "nonvacuity": "IsLeast requires an actual feasible attachment at each assigned count. The fixed upstream statement includes this membership, and the archive records witnesses on edgeless bases.",
+    "preparer": "site-publication-1b853e1e97f218b767ffef9f0b8f91d73f201ac0",
+    "reviewer": "site-review-csp3gaSauQ9ieUyQA_U6OlK2RCcxSyV4OzO84Aot6kY",
+    "source_sha256": "8e2bf39e7813a9182f341417a0140f9ba1ebcd13c691967590decd846e4da236",
+    "target_digest": "dc30b93f315ee239db3951549e9b966c1fa831a13279d05934bd39646ee169ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2, Question 1.9, PDF p. 4, with s = 5 and L ∈ {3, 4, 5}. Definitions 1.4–1.5 specify the unshifted weighted sum.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.9. Their Theorem 1.6 and Table 1 credit Aceska, Lort and Ripperger with a four-cycle construction at five attachments for 7 ≤ L ≤ n + 3. The TrureTuring contributors formalized attainment and the lower bound at all three stated lengths in fiveNode_minimum_cycle_counts.",
+    "revision": "1b853e1e97f218b767ffef9f0b8f91d73f201ac0",
+    "sha256": "8e2bf39e7813a9182f341417a0140f9ba1ebcd13c691967590decd846e4da236"
+  },
+  "source_digest": "8e2bf39e7813a9182f341417a0140f9ba1ebcd13c691967590decd846e4da236",
+  "sources": {
+    "README.md": {
+      "sha256": "8e2bf39e7813a9182f341417a0140f9ba1ebcd13c691967590decd846e4da236"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.Digraph.Orientation\nimport Mathlib.Data.Int.Interval\n\nopen scoped BigOperators\n\nopen Classical in\n/-- Vertex weight is the sum of incoming labels minus the sum of outgoing labels. -/\nnoncomputable def FiveNodeCycleCount.weight {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) (v : V) : ℤ :=\n  (∑ u, if u ∈ {u | G.Adj u v} then g u else 0) -\n    (∑ u, if u ∈ {u | G.Adj v u} then g u else 0)\n\n/-- A consecutive bijective labeling with a common vertex weight. -/\ndef FiveNodeCycleCount.IsDDMLabeling {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) : Prop :=\n  Set.BijOn g Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ v : V, FiveNodeCycleCount.weight G g v = (k : ℤ)\n\n/-- Each row is one consistently directed cycle. -/\ndef FiveNodeCycleCount.cycles (p L : ℕ) [NeZero L] : Digraph (Fin p × Fin L) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩\n\n/-- The weighted sum at shift zero retains both internal arc sets. -/\nnoncomputable def FiveNodeCycleCount.weightedJoin {V W : Type} [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Digraph (V ⊕ W) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => FiveNodeCycleCount.weight H h x = -g v\n    | .inr x, .inl v => FiveNodeCycleCount.weight H h x = g v\n\nopen Classical in\n/-- The distinct base vertices incident to a cross arc. -/\nnoncomputable def FiveNodeCycleCount.attachmentNodes {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Finset V :=\n  Finset.univ.filter fun v => ∃ x,\n    (FiveNodeCycleCount.weightedJoin G g H h).Adj (.inl v) (.inr x) ∨\n    (FiveNodeCycleCount.weightedJoin G g H h).Adj (.inr x) (.inl v)\n\n/-- Definitions 1.4 and 1.5 at shift zero with exactly five attachment vertices. -/\ndef FiveNodeCycleCount.IsAttachment {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Prop :=\n  Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W)) ∧\n  (∀ x, FiveNodeCycleCount.weight H h x = 0 ∨\n    ∃ v, |FiveNodeCycleCount.weight H h x| = g v) ∧\n  Std.Asymm (FiveNodeCycleCount.weightedJoin G g H h).Adj ∧\n  FiveNodeCycleCount.IsDDMLabeling\n    (FiveNodeCycleCount.weightedJoin G g H h) (Sum.elim g h) ∧\n  (FiveNodeCycleCount.attachmentNodes G g H h).card = 5\n\n/-- The feasible counts at fixed length range over all finite labeled DDM bases. -/\ndef FiveNodeCycleCount.feasibleCounts (L : ℕ) : Set ℕ :=\n  {p | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ) (h : Fin p × Fin L → ℤ),\n      Std.Asymm G.Adj ∧ FiveNodeCycleCount.IsDDMLabeling G g ∧\n        FiveNodeCycleCount.IsAttachment G g (FiveNodeCycleCount.cycles p L) h}\n\n/-- Question 1.9 for five attachment vertices and common lengths three through five. -/\ndef wishpool_target_prop : Prop :=\n  ∀ L : ℕ, 3 ≤ L → L ≤ 5 →\n    IsLeast (FiveNodeCycleCount.feasibleCounts L) (if L = 3 then 7 else if L = 4 then 5 else 4)\n",
+    "state": "preparing",
+    "target_digest": "dc30b93f315ee239db3951549e9b966c1fa831a13279d05934bd39646ee169ad"
+  },
+  "target_id": "proposition"
+}

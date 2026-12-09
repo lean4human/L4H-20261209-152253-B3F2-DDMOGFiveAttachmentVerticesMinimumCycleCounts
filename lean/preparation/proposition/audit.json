@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lengths 3 and 5 are included. The implications exclude lengths 0, 1, 2 and all lengths above 5.",
+      "clause": "length-range",
+      "conclusion": "Each permitted length receives its own least-feasible-count claim with the declared numerical value.",
+      "definitions": "L denotes the common number of vertices in each directed cycle and s counts the distinct base attachment vertices.",
+      "dependencies": "The lower length bound also supplies the NeZero instance used for the modular cycle coordinate.",
+      "hypotheses": "The top-level length bounds give exactly 3, 4 and 5, while the attachment predicate fixes the site count at five.",
+      "nonvacuity": "All three natural numbers meet the outer premises. Feasibility at the assigned count is required at each length.",
+      "quantifiers": "The target quantifies universally over the natural number L and then imposes both inclusive bounds.",
+      "scope_and_credit": "The four paper authors pose Question 1.9 for all L ≥ 3 and s ≥ 1. This specialization fixes s and restricts L.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With p equal to zero the union is empty and cannot meet the five-site requirement. Length three already gives a simple directed cycle.",
+      "clause": "directed-cycle-union",
+      "conclusion": "The indexed union has exactly p vertex-disjoint copies with no arcs between rows and vertex count pL.",
+      "definitions": "The successor arc preserves the row and advances the position by one modulo L. Each row realizes one directed cycle.",
+      "dependencies": "Finite product cardinality gives the pL in the labeling interval. The sum type separates these vertices from the base.",
+      "hypotheses": "The length is at least three, so the predecessor and successor are distinct and the directed graph in each row is asymmetric.",
+      "nonvacuity": "For each candidate minimum p is positive and Fin L has at least three elements, so its cycle rows are nonempty.",
+      "quantifiers": "For each given p and L every vertex has a row index in Fin p and a position in Fin L.",
+      "scope_and_credit": "The directed-cycle notation is the one in Question 1.9. Using indexed rows gives labels to vertices without fixing their values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty orientation is allowed. If n is less than five, the later requirement on a finite subset of the base cannot hold.",
+      "clause": "finite-labeled-base",
+      "conclusion": "A feasible count can be witnessed by any labeled base that satisfies these conditions and the attachment predicate.",
+      "definitions": "A Digraph with asymmetric adjacency realizes a finite simple orientation. IsDDMLabeling includes a bijection onto the interval from 1 to n.",
+      "dependencies": "The finite type supports the sums and the labeling interval. The chosen labeling is also passed to the join.",
+      "hypotheses": "Fintype supplies the finite order n, and the orientation and DDM conditions are imposed on the base before attachment.",
+      "nonvacuity": "An edgeless finite graph with the consecutive labeling is a DDM base of common weight zero, as the paper explicitly allows.",
+      "quantifiers": "The feasibility predicate existentially chooses a finite vertex type, an orientation and the specified labeling for each p and L.",
+      "scope_and_credit": "Paper Definitions 1.1 and 1.2 govern the base. Question 1.9 asks for an ornament over some base of this kind.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an empty graph zero may serve as the common constant. On a directed cycle of permitted length the weight is predecessor label minus successor label.",
+      "clause": "signed-weight-and-magic",
+      "conclusion": "On a nonempty graph the common weight therefore equals zero, which is represented by the natural constant zero in Lean.",
+      "definitions": "An arc u to v contributes g(u) to the incoming sum at v. An arc v to u contributes g(u) to the outgoing sum at v.",
+      "dependencies": "The signed sums use the digraph adjacency and integer labels. This same weight definition serves the base, the ornament and their join.",
+      "hypotheses": "A DDM labeling gives the positive consecutive labels. The coefficient sum obtained by weighting each vertex weight by its label vanishes arc by arc.",
+      "nonvacuity": "The weighted cancellation argument shows that restricting the constant to natural numbers preserves every positive consecutive DDM labeling.",
+      "quantifiers": "For each vertex of the finite graph the sums run over all vertices and the common-weight clause uses one constant for all vertices.",
+      "scope_and_credit": "The weight convention and zero common weight follow from Definition 1.1 and the paragraph after Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the ornament is empty the interval from n+1 to n is empty. The attachment count still excludes this case.",
+      "clause": "ornament-label-interval",
+      "conclusion": "The bijection assigns the labels n+1 through n+pL once each across all components, as Definition 1.5 requires.",
+      "definitions": "Set.Icc is inclusive at both endpoints, with n the base cardinality and the ornament cardinality equal to pL.",
+      "dependencies": "Sum.elim combines the chosen h with the given g. The two consecutive intervals partition the joined labeling interval.",
+      "hypotheses": "The base map occupies labels 1 through n. The domain of h is the disjoint cycle product embedded into the right summand.",
+      "nonvacuity": "When p is positive the interval has precisely pL integers, making the labeling cardinalities agree before the weight checks.",
+      "quantifiers": "One existentially chosen map h labels the entire set of p cycle rows, and BijOn applies to every ornament vertex.",
+      "scope_and_credit": "This labeling is the one specified in Definition 1.5 and equation (1). The same label map determines the internal cycle weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The general disjunction admits zero weight. Injectivity and distinct predecessor and successor positions exclude zero on actual cycle vertices.",
+      "clause": "weight-magnitude-support",
+      "conclusion": "The displayed disjunction imposes exactly this domain of the weighted sum before any cross arcs are checked.",
+      "definitions": "For L at least three the internal weight is the difference between the labels at the predecessor and successor of the cycle vertex.",
+      "dependencies": "The same weight function appears in both directions of weightedJoin, so the magnitude condition uses the same weights as the arc construction.",
+      "hypotheses": "At shift zero Definition 1.4 allows weight zero or a magnitude that equals one of the positive base labels.",
+      "nonvacuity": "Every permitted nonzero magnitude has a unique matching base vertex because g is bijective on the consecutive label interval.",
+      "quantifiers": "The magnitude test holds at every ornament vertex, with a base vertex witness for each nonzero internal weight.",
+      "scope_and_credit": "Definitions 1.4 and 1.5 select the unshifted weighted sum. Definition 4.1 concerns a separate generalization of attachment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero internal weight creates no cross arc because all base labels are positive. At a matched weight exactly one direction is possible.",
+      "clause": "signed-weighted-join",
+      "conclusion": "Both internal adjacency relations are retained verbatim. The selected signed cross arcs give the join of Definition 1.4 at zero shift.",
+      "definitions": "For positive base label a, the cross arc goes from ornament to base at weight a, and from base to ornament at weight −a.",
+      "dependencies": "The negative sign on the base-to-ornament test supplies an incoming label, while the positive sign on the reverse test supplies an outgoing label.",
+      "hypotheses": "The weight used in the signed comparisons is computed in the ornament alone, and the base label remains the specified g(v).",
+      "nonvacuity": "For a nonzero allowed weight the selected cross arc cancels that weight at the ornament vertex by adding the opposite signed contribution.",
+      "quantifiers": "The adjacency definition checks every ordered pair in the disjoint sum, with explicit cases for the two internal and two cross orientations.",
+      "scope_and_credit": "The two signs agree with Definition 1.4 and the explicit positive and negative direction rule in the proof of Proposition 2.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjacency clauses preserve the original orientation within each part. With positive labels the same cross pair cannot meet both sign tests.",
+      "clause": "joined-orientation-and-ddm",
+      "conclusion": "The joined labeling is a DDM labeling everywhere, which enforces balance at base vertices as well as cancellation at ornament vertices.",
+      "definitions": "Std.Asymm expresses an orientation of a simple graph. Sum.elim applies the given g and h on their original vertex sets.",
+      "dependencies": "The interval partition gives a consecutive joined labeling. The common-weight predicate formalizes the DDM requirement in equation (1).",
+      "hypotheses": "The base and cycles already have their internal arcs and labels. The signed weighted sum adds the required cross arcs.",
+      "nonvacuity": "The meaningful extra check is zero joined weight on the base. A magnitude fit alone leaves that check open, and Lean expressly imposes it.",
+      "quantifiers": "For each proposed attachment the entire joined adjacency and the entire combined labeling must satisfy the stated predicates.",
+      "scope_and_credit": "Definition 1.5 requires the original label maps to give a DDM labeling of the unshifted weighted sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty ornament has no cross arc, and a base with fewer than five vertices cannot have five endpoints.",
+      "clause": "exactly-five-base-vertices",
+      "conclusion": "The equality of the cardinality to five enforces exactly five distinct base endpoints, as required by setting s to five.",
+      "definitions": "Attachment nodes are distinct vertices on the base side. The same node occurs once in a finset even when many arcs meet it.",
+      "dependencies": "The cardinality depends on the incidence predicate in attachmentNodes, whose disjunction includes both cross-arc directions.",
+      "hypotheses": "The tested arcs are exactly those defined by the weighted join and the original vertex labeling.",
+      "nonvacuity": "The condition can be met at base order five or greater. The archive records witnesses on edgeless bases of orders seven, five and five.",
+      "quantifiers": "The finset filters all base vertices by the existence of at least one ornament vertex linked by a cross arc in either direction.",
+      "scope_and_credit": "Definition 1.5 counts distinct base vertices incident to the ornament. Question 1.9 leaves s free, and this target sets s to five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every admissible length has its explicit value, and the universal comparison covers smaller natural counts, including zero.",
+      "clause": "attained-minima",
+      "conclusion": "The if expression assigns 7 to L=3, 5 to L=4 and 4 to L=5. Membership supplies attainment at the assigned value.",
+      "definitions": "IsLeast pairs membership in feasibleCounts L with an inequality against every member of that set.",
+      "dependencies": "The existential witnesses in feasibleCounts L let the base and both labelings vary, so the lower bound covers every feasible attachment.",
+      "hypotheses": "Feasibility includes a witness base and labeling, the signed unshifted attachment, and exactly five distinct sites.",
+      "nonvacuity": "The fixed TrureTuring declaration includes both membership and the universal comparison for each of the three lengths.",
+      "quantifiers": "Each length in the inclusive range carries a membership assertion and a lower bound quantified over every feasible count p.",
+      "scope_and_credit": "Question 1.9 is due to the paper authors. The cited TrureTuring declaration gives the three sharp values and their formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "325db00ee47142be5895fe54aaadc741c7b334277a948a5c12233cc348139bd3",
+  "repository": "lean4human/L4H-20261209-152253-B3F2-DDMOGFiveAttachmentVerticesMinimumCycleCounts",
+  "reviewer_operation": "site-review-csp3gaSauQ9ieUyQA_U6OlK2RCcxSyV4OzO84Aot6kY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen endpoint is the s=5, 3≤L≤5 specialization of Question 1.9 on PDF page 4. The clauses cover the fixed parameter range, cycle union, finite labeled DDM base, signed weights, ornament label interval, at-zero magnitude condition, both directions of the cross arcs, the orientation and DDM requirements on the join, the number of distinct base endpoints, and attainment and the universal lower bound. The source definitions are on PDF pages 1–2. The numerical values are the result recorded in the fixed TrureTuring theorem.",
+  "source_digest": "8e2bf39e7813a9182f341417a0140f9ba1ebcd13c691967590decd846e4da236",
+  "target_id": "proposition"
+}
